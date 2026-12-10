@@ -31,7 +31,7 @@ public class GestionUsuariosFrame extends VentanaTabla<Usuario> {
 
     @Override
     protected String[] columnas() {
-        return new String[]{"Nombre", "Apellido", "Teléfono", "Correo electrónico", "Usuario"};
+        return new String[]{"Nombre", "Apellido", "Tel\u00e9fono", "Correo electr\u00f3nico", "Usuario"};
     }
 
     @Override
@@ -86,13 +86,13 @@ public class GestionUsuariosFrame extends VentanaTabla<Usuario> {
     private void eliminar(Usuario u) {
         if (u == null) return;
         int r = JOptionPane.showConfirmDialog(this,
-                "¿Seguro que desea eliminar a " + u.getNombreCompleto() + "?",
+                "\u00bfSeguro que desea eliminar a " + u.getNombreCompleto() + "?",
                 "Confirmar", JOptionPane.YES_NO_OPTION, JOptionPane.WARNING_MESSAGE);
         if (r != JOptionPane.YES_OPTION) return;
         try {
             dao.eliminar(u.getId());
             if (Sesion.getInstancia().esUsuarioActual(u)) { // se elimino a si mismo
-                JOptionPane.showMessageDialog(this, "Eliminó su propio usuario. Se cerrará la sesión.");
+                JOptionPane.showMessageDialog(this, "Elimin\u00f3 su propio usuario. Se cerrar\u00e1 la sesi\u00f3n.");
                 cerrarSesion();
                 return;
             }

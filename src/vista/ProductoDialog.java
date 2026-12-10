@@ -70,7 +70,7 @@ public class ProductoDialog extends JDialog {
         Object[][] campos = {
             {"Nombre", txtNombre},
             {"Marca", txtMarca},
-            {"Categoría", txtCategoria},
+            {"Categor\u00eda", txtCategoria},
             {"Precio (RD$)", txtPrecio},
             {"Cantidad Disponible", txtCantidad}
         };
@@ -133,12 +133,12 @@ public class ProductoDialog extends JDialog {
         List<String> faltan = new ArrayList<>();
         if (nombre.isEmpty()) faltan.add("Nombre");
         if (marca.isEmpty()) faltan.add("Marca");
-        if (categoria.isEmpty()) faltan.add("Categoría");
+        if (categoria.isEmpty()) faltan.add("Categor\u00eda");
         if (precioTxt.isEmpty()) faltan.add("Precio");
         if (cantidadTxt.isEmpty()) faltan.add("Cantidad disponible");
         if (!faltan.isEmpty()) {
             StringBuilder sb = new StringBuilder("Debe llenar:");
-            for (String f : faltan) sb.append("\n  • ").append(f);
+            for (String f : faltan) sb.append("\n  \u2022 ").append(f);
             error(sb.toString());
             return;
         }
@@ -148,13 +148,13 @@ public class ProductoDialog extends JDialog {
         try {
             precio = Double.parseDouble(precioTxt);
         } catch (NumberFormatException ex) {
-            error("El precio debe ser un número (ej. 150.50)");
+            error("El precio debe ser un n\u00famero (ej. 150.50)");
             return;
         }
         try {
             cantidad = Integer.parseInt(cantidadTxt);
         } catch (NumberFormatException ex) {
-            error("La cantidad debe ser un número entero (ej. 25)");
+            error("La cantidad debe ser un n\u00famero entero (ej. 25)");
             return;
         }
 
@@ -178,7 +178,7 @@ public class ProductoDialog extends JDialog {
 
     private void eliminar() {
         int r = JOptionPane.showConfirmDialog(this,
-                "¿Eliminar el producto \"" + producto.getNombre() + "\"?",
+                "\u00bfEliminar el producto \"" + producto.getNombre() + "\"?",
                 "Confirmar", JOptionPane.YES_NO_OPTION, JOptionPane.WARNING_MESSAGE);
         if (r != JOptionPane.YES_OPTION) return;
         try {

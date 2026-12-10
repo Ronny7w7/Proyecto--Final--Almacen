@@ -28,7 +28,7 @@ import vista.iconos.IconoUsuario;
 public class MenuPrincipalFrame extends VentanaBase {
 
     public MenuPrincipalFrame() {
-        super("Menú principal");
+        super("Men\u00fa principal");
     }
 
     @Override
@@ -46,7 +46,7 @@ public class MenuPrincipalFrame extends VentanaBase {
         origen.setFont(Estilo.FUENTE_PEQUENA);
         origen.setForeground(Estilo.GRIS);
         textos.add(origen);
-        JButton btnCerrar = Estilo.boton("CERRAR SESIÓN");
+        JButton btnCerrar = Estilo.boton("CERRAR SESI\u00d3N");
         JPanel contCerrar = new JPanel(new FlowLayout(FlowLayout.RIGHT, 0, 8));
         contCerrar.add(btnCerrar);
         norte.add(textos, BorderLayout.WEST);

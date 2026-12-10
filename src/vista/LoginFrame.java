@@ -55,10 +55,10 @@ public class LoginFrame extends VentanaBase {
         textoMarca.setOpaque(false);
         textoMarca.setLayout(new BoxLayout(textoMarca, BoxLayout.Y_AXIS));
         JLabel icono = new JLabel(new IconoCaja(110, Color.WHITE));
-        JLabel nombre = new JLabel("Almacén ITLA");
+        JLabel nombre = new JLabel("Almac\u00e9n ITLA");
         nombre.setFont(new Font("Segoe UI", Font.BOLD, 28));
         nombre.setForeground(Color.WHITE);
-        JLabel sub = new JLabel("Sistema de gestión de productos");
+        JLabel sub = new JLabel("Sistema de gesti\u00f3n de productos");
         sub.setFont(Estilo.FUENTE_NORMAL);
         sub.setForeground(Estilo.AZUL_CLARO);
         for (JComponent c : new JComponent[]{icono, nombre, sub}) {
@@ -79,7 +79,7 @@ public class LoginFrame extends VentanaBase {
         txtUsuario = Estilo.campoTexto();
         txtPassword = Estilo.campoClave(); // la contrasena se oculta al escribir
         JButton btnEntrar = Estilo.boton("Entrar");
-        JButton btnRegistro = new JButton("¿No tienes cuenta? Registrarse");
+        JButton btnRegistro = new JButton("\u00bfNo tienes cuenta? Registrarse");
         btnRegistro.setFont(Estilo.FUENTE_NEGRITA);
         btnRegistro.setForeground(Estilo.AZUL_OSCURO);
         btnRegistro.setBorderPainted(false);
@@ -93,7 +93,7 @@ public class LoginFrame extends VentanaBase {
         card.add(Box.createVerticalStrut(4));
         card.add(txtUsuario);
         card.add(Box.createVerticalStrut(12));
-        card.add(Estilo.etiqueta("Contraseña"));
+        card.add(Estilo.etiqueta("Contrase\u00f1a"));
         card.add(Box.createVerticalStrut(4));
         card.add(txtPassword);
         card.add(Box.createVerticalStrut(20));
@@ -151,12 +151,12 @@ public class LoginFrame extends VentanaBase {
                 try {
                     ConexionDB.Origen o = get();
                     boolean ok = o != ConexionDB.Origen.ARCHIVO;
-                    lblEstado.setText((ok ? "● Conectado a: " : "● Sin MySQL, usando: ")
+                    lblEstado.setText((ok ? "\u25cf Conectado a: " : "\u25cf Sin MySQL, usando: ")
                             + o.getDescripcion());
                     lblEstado.setForeground(ok ? new Color(0x2E, 0x7D, 0x32) : new Color(0xB2, 0x6A, 0x00));
                     if (!ok) lblEstado.setToolTipText(ConexionDB.getInstancia().getUltimoError());
                 } catch (Exception ex) {
-                    lblEstado.setText("Error de conexión: " + ex.getMessage());
+                    lblEstado.setText("Error de conexi\u00f3n: " + ex.getMessage());
                 }
             }
         }.execute();
@@ -167,7 +167,7 @@ public class LoginFrame extends VentanaBase {
         String pass = new String(txtPassword.getPassword());
         if (usuario.isEmpty() || pass.isEmpty()) {
             JOptionPane.showMessageDialog(this,
-                    "Debe ingresar su usuario y contraseña, si no está registrado debe registrarse",
+                    "Debe ingresar su usuario y contrase\u00f1a, si no est\u00e1 registrado debe registrarse",
                     "Error", JOptionPane.ERROR_MESSAGE);
             return;
         }
@@ -179,7 +179,7 @@ public class LoginFrame extends VentanaBase {
                 dispose(); // se cierra la ventana de login
                 new MenuPrincipalFrame().mostrar();
             } else {
-                JOptionPane.showMessageDialog(this, "Usuario o contraseña incorrectos",
+                JOptionPane.showMessageDialog(this, "Usuario o contrase\u00f1a incorrectos",
                         "Error", JOptionPane.ERROR_MESSAGE);
                 txtPassword.setText("");
             }

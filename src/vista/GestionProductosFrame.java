@@ -23,12 +23,12 @@ public class GestionProductosFrame extends VentanaTabla<Producto> {
     private final ProductoDAO dao = DAOFactory.crearProductoDAO(); // patron FACTORY
 
     public GestionProductosFrame(JFrame anterior) {
-        super("Productos de Almacén", anterior);
+        super("Productos de Almac\u00e9n", anterior);
     }
 
     @Override
     protected String[] columnas() {
-        return new String[]{"Nombre", "Marca", "Categoría", "Precio", "Cantidad Disponible"};
+        return new String[]{"Nombre", "Marca", "Categor\u00eda", "Precio", "Cantidad Disponible"};
     }
 
     @Override

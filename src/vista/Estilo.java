@@ -116,7 +116,7 @@ public final class Estilo {
     public static JPasswordField campoClave() {
         JPasswordField t = new JPasswordField(20);
         t.setFont(FUENTE_NORMAL);
-        t.setEchoChar('•');
+        t.setEchoChar('\u2022');
         t.setBorder(bordeCampo());
         return t;
     }

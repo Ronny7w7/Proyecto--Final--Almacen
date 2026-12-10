@@ -14,7 +14,7 @@ import javax.swing.JFrame;
 public abstract class VentanaBase extends JFrame {
 
     protected VentanaBase(String titulo) {
-        super(titulo + " - Almacén ITLA");
+        super(titulo + " - Almac\u00e9n ITLA");
         setDefaultCloseOperation(EXIT_ON_CLOSE);
         getContentPane().setBackground(Estilo.FONDO);
     }

@@ -68,15 +68,15 @@ public class FormularioUsuarioDialog extends JDialog {
         p.add(Estilo.titulo(esEdicion() ? "ACTUALIZAR USUARIO" : "REGISTRO"), g);
         g.gridwidth = 1;
 
-        String sufijo = esEdicion() ? " (vacía = no cambiar)" : "";
+        String sufijo = esEdicion() ? " (vac\u00eda = no cambiar)" : "";
         Object[][] filas = {
             {"Nombre de Usuario", txtUsuario},
             {"Nombre", txtNombre},
             {"Apellido", txtApellido},
-            {"Número de teléfono", txtTelefono},
-            {"Correo electrónico", txtCorreo},
-            {"Contraseña" + sufijo, txtPass},
-            {"Confirmar contraseña", txtConfirmar}
+            {"N\u00famero de tel\u00e9fono", txtTelefono},
+            {"Correo electr\u00f3nico", txtCorreo},
+            {"Contrase\u00f1a" + sufijo, txtPass},
+            {"Confirmar contrase\u00f1a", txtConfirmar}
         };
         int y = 1;
         for (Object[] f : filas) {
@@ -140,34 +140,34 @@ public class FormularioUsuarioDialog extends JDialog {
         if (usuario.isEmpty()) faltan.add("Nombre de usuario");
         if (nombre.isEmpty()) faltan.add("Nombre");
         if (apellido.isEmpty()) faltan.add("Apellido");
-        if (telefono.isEmpty()) faltan.add("Número de teléfono");
-        if (correo.isEmpty()) faltan.add("Correo electrónico");
-        if (!esEdicion() && pass.isEmpty()) faltan.add("Contraseña");
-        if (!esEdicion() && conf.isEmpty()) faltan.add("Confirmar contraseña");
+        if (telefono.isEmpty()) faltan.add("N\u00famero de tel\u00e9fono");
+        if (correo.isEmpty()) faltan.add("Correo electr\u00f3nico");
+        if (!esEdicion() && pass.isEmpty()) faltan.add("Contrase\u00f1a");
+        if (!esEdicion() && conf.isEmpty()) faltan.add("Confirmar contrase\u00f1a");
         if (!faltan.isEmpty()) {
             StringBuilder sb = new StringBuilder("Falta llenar el siguiente campo:");
             if (faltan.size() > 1) sb = new StringBuilder("Faltan llenar los siguientes campos:");
-            for (String f : faltan) sb.append("\n  • ").append(f);
+            for (String f : faltan) sb.append("\n  \u2022 ").append(f);
             error(sb.toString());
             return;
         }
         if (!telefono.matches("[0-9+\\-\\s()]{7,20}")) {
-            error("El número de teléfono no es válido");
+            error("El n\u00famero de tel\u00e9fono no es v\u00e1lido");
             return;
         }
         if (!correo.matches("^[\\w.+-]+@[\\w-]+(\\.[\\w-]+)+$")) {
-            error("El correo electrónico no es válido");
+            error("El correo electr\u00f3nico no es v\u00e1lido");
             return;
         }
         if (!pass.equals(conf)) {
-            error("La contraseña y la confirmación de la contraseña no coinciden");
+            error("La contrase\u00f1a y la confirmaci\u00f3n de la contrase\u00f1a no coinciden");
             return;
         }
 
         try {
             int idExcluido = esEdicion() ? existente.getId() : -1;
             if (dao.existeUsuario(usuario, idExcluido)) {
-                error("El nombre de usuario \"" + usuario + "\" ya está en uso");
+                error("El nombre de usuario \"" + usuario + "\" ya est\u00e1 en uso");
                 return;
             }
             Usuario u = new Usuario(idExcluido, usuario, nombre, apellido, telefono, correo, pass);
@@ -176,7 +176,7 @@ public class FormularioUsuarioDialog extends JDialog {
                 JOptionPane.showMessageDialog(this, "Usuario actualizado correctamente");
             } else {
                 dao.insertar(u);
-                JOptionPane.showMessageDialog(this, "Usuario registrado correctamente.\nYa puede iniciar sesión.");
+                JOptionPane.showMessageDialog(this, "Usuario registrado correctamente.\nYa puede iniciar sesi\u00f3n.");
             }
             dispose();
             if (observador != null) observador.datosActualizados(); // OBSERVER: refresca la tabla
