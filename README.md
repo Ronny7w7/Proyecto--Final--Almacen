@@ -15,18 +15,21 @@ Aplicación de escritorio en **Java + Swing + MySQL** con:
 
 La conexión se configura en `config.properties`. Con `modo=auto` el sistema intenta, en orden:
 
-1. **Base de datos remota** del PDF (Aiven, `almacenitlafinal`, con SSL).
+1. **Base de datos remota del profesor** (Aiven, `mysql-2773bfae-mysql-p1.g.aivencloud.com:12384/almacenitlafinal`, con SSL).
 2. **MySQL local** (XAMPP / MySQL Server). Pon tu usuario y clave en `local.usuario` / `local.clave`.
 3. Si ninguna responde, trabaja con **archivos locales** (`usuarios.dat`, `productos.dat`) para no dejar de funcionar.
 
-> **Nota sobre la base remota:** por seguridad, la contraseña de Aiven **no está en el repositorio**
-> (GitHub la bloquea como secreto expuesto). Para usarla, copia la clave del PDF en `remota.clave`
-> dentro de `config.properties`. Al momento de la entrega, el servidor `almacenitla-db-itla-3837.e.aivencloud.com`
-> no respondía (el nombre DNS no existe), por eso el sistema pasa automáticamente al respaldo local.
+> **Clave de la base remota:** por seguridad **no está en el repositorio** (GitHub la bloquea como secreto expuesto).
+> Para conectarse, crea un archivo `config.local.properties` al lado de `config.properties` con la línea:
+> `remota.clave=LA_CLAVE_DEL_PROFESOR`. Ese archivo está en `.gitignore`.
 
 La ventana de login muestra abajo a qué origen de datos está conectada.
-Las tablas `usuarios` y `productos` usan exactamente la estructura del PDF (ver `script.sql`); se crean solas si no existen.
-Las contraseñas se guardan como hash SHA-256.
+
+Las tablas `usuarios` (`id, usuario, nombre, apellido, telefono, correo, password`) y `productos`
+(`id, nombre, marca, categoria, precio, cantidad`) usan la misma estructura que el servidor remoto (ver `script.sql`);
+en MySQL local se crean solas si no existen.
+Como la base remota es compartida, al eliminar se usa **borrado lógico** (se llena `deleted_at`) y los listados
+solo muestran registros activos. Las contraseñas se guardan como hash SHA-256.
 
 ## Programación orientada a objetos
 

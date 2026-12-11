@@ -19,7 +19,7 @@ import java.util.Properties;
  * ==========================================================================
  *
  * Orden de conexion (modo=auto en config.properties):
- *   1) Base de datos REMOTA provista en el PDF (Aiven, con SSL).
+ *   1) Base de datos REMOTA del profesor (Aiven, con SSL).
  *   2) MySQL LOCAL (XAMPP / MySQL Server).
  *   3) Si ninguna responde, el sistema trabaja con ARCHIVOS locales
  *      para que nunca deje de funcionar.
@@ -38,6 +38,7 @@ public final class ConexionDB {
     }
 
     private static final String ARCHIVO_CONFIG = "config.properties";
+    private static final String ARCHIVO_CLAVES = "config.local.properties";
 
     private static ConexionDB instancia;     // la unica instancia (Singleton)
 
@@ -60,22 +61,28 @@ public final class ConexionDB {
     }
 
     private void cargarConfiguracion() {
-        // Valores por defecto (los del PDF) por si no existe config.properties
+        // Valores por defecto (servidor del profesor) por si no existe config.properties
         config.setProperty("modo", "auto");
-        config.setProperty("remota.host", "almacenitla-db-itla-3837.e.aivencloud.com");
-        config.setProperty("remota.puerto", "25037");
+        config.setProperty("remota.host", "mysql-2773bfae-mysql-p1.g.aivencloud.com");
+        config.setProperty("remota.puerto", "12384");
         config.setProperty("remota.base", "almacenitlafinal");
         config.setProperty("remota.usuario", "avnadmin");
-        config.setProperty("remota.clave", ""); // la clave se pone en config.properties (no se sube a GitHub)
+        config.setProperty("remota.clave", ""); // la clave va en config.local.properties (no se sube a GitHub)
         config.setProperty("local.host", "localhost");
         config.setProperty("local.puerto", "3306");
         config.setProperty("local.base", "almacenitlafinal");
         config.setProperty("local.usuario", "root");
         config.setProperty("local.clave", "");
-        try (InputStream in = new FileInputStream(ARCHIVO_CONFIG)) {
+        cargarArchivo(ARCHIVO_CONFIG);
+        // Las claves se guardan aparte, en un archivo que NO se sube a GitHub
+        cargarArchivo(ARCHIVO_CLAVES);
+    }
+
+    private void cargarArchivo(String nombre) {
+        try (InputStream in = new FileInputStream(nombre)) {
             config.load(in);
         } catch (IOException e) {
-            System.out.println("No se encontro " + ARCHIVO_CONFIG + ", se usan valores por defecto.");
+            System.out.println("No se encontro " + nombre + ", se usan valores por defecto.");
         }
     }
 
@@ -151,23 +158,33 @@ public final class ConexionDB {
                 cfg("local.usuario"), cfg("local.clave"));
     }
 
-    /** Crea las tablas con la misma estructura indicada en el PDF (si no existen). */
+    /**
+     * Crea las tablas (si no existen) con la misma estructura que tienen en el
+     * servidor del profesor. En el servidor remoto ya existen y no se modifican;
+     * esto sirve para el MySQL local.
+     */
     private void crearTablas() throws SQLException {
         String usuarios = "CREATE TABLE IF NOT EXISTS usuarios ("
-                + "idUser INT AUTO_INCREMENT PRIMARY KEY,"
-                + "UserName VARCHAR(140) NOT NULL,"
-                + "Nombre VARCHAR(140),"
-                + "Apellido VARCHAR(140),"
-                + "Telefono VARCHAR(140),"
-                + "Email VARCHAR(140),"
-                + "Password VARCHAR(140))";
+                + "id INT AUTO_INCREMENT PRIMARY KEY,"
+                + "usuario VARCHAR(50) NOT NULL UNIQUE,"
+                + "nombre VARCHAR(80) NOT NULL,"
+                + "apellido VARCHAR(80) NOT NULL,"
+                + "telefono VARCHAR(30) NOT NULL,"
+                + "correo VARCHAR(120) NOT NULL,"
+                + "password VARCHAR(255) NOT NULL,"
+                + "created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,"
+                + "updated_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,"
+                + "deleted_at TIMESTAMP NULL DEFAULT NULL)";
         String productos = "CREATE TABLE IF NOT EXISTS productos ("
-                + "idProducto INT AUTO_INCREMENT PRIMARY KEY,"
-                + "NombreProducto VARCHAR(140),"
-                + "MarcaProducto VARCHAR(140),"
-                + "CategoriaProducto VARCHAR(140),"
-                + "PrecioProducto DECIMAL(12,2),"
-                + "StockProducto INT)";
+                + "id INT AUTO_INCREMENT PRIMARY KEY,"
+                + "nombre VARCHAR(100) NOT NULL,"
+                + "marca VARCHAR(80) NOT NULL,"
+                + "categoria VARCHAR(80) NOT NULL,"
+                + "precio DECIMAL(10,2) NOT NULL,"
+                + "cantidad INT NOT NULL,"
+                + "created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,"
+                + "updated_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,"
+                + "deleted_at TIMESTAMP NULL DEFAULT NULL)";
         try (Statement st = conexion.createStatement()) {
             st.executeUpdate(usuarios);
             st.executeUpdate(productos);
